@@ -14,7 +14,7 @@ static char *concat_input_expression(int argc, char *argv[]) {
         input_len += strlen(strings[i]);
 
     size_t spaces = (size_t)(argc - 1);
-    int is_token = 1;
+    bool is_token = true;
     char *input = calloc(input_len + spaces + 1, sizeof(char));
     for (int i = 0; i < args;) {
         strcat(input, is_token ? strings[i++] : " ");
@@ -49,11 +49,6 @@ static void evaluate(const char *input) {
 
     switch (tokenize(input, &tokens, &err)) {
         case L_OK:
-            // temp = tokens_to_string(tokens, 1);
-            // printf("Tokens: %s\n", temp);
-            // free(temp);
-            // temp = nullptr;
-
             parse(input, tokens);
             break;
         case L_EINVAL:

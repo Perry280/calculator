@@ -11,9 +11,9 @@ static void strcat_double(char *restrict dest, double n) {
     strcat(dest, buf);
 }
 
-static size_t compute_token_string_len(const gvec_t *tokens, int include_eoi) {
+static size_t compute_token_string_len(const gvec_t *tokens, bool include_eoi) {
     size_t token_string_len = 0;
-    int eoi_in_tokens = 0;
+    bool eoi_in_tokens = false;
     const size_t size = gvec_size(tokens);
     const token_t *const arr = (const token_t *)gvec_array(tokens);
     for (size_t i = 0; i < size; i++) {
@@ -26,7 +26,7 @@ static size_t compute_token_string_len(const gvec_t *tokens, int include_eoi) {
                     snprintf(nullptr, 0, "%g", arr[i].word);
                 break;
             case TT_EOI:
-                eoi_in_tokens = 1;
+                eoi_in_tokens = true;
                 token_string_len++;
                 break;
             default:
@@ -36,13 +36,15 @@ static size_t compute_token_string_len(const gvec_t *tokens, int include_eoi) {
     }
 
     // Add enough space for white spaces between the tokens
-    token_string_len += size - (size_t)(eoi_in_tokens * (include_eoi == 0)) * 2;
+    token_string_len += size;
+    if (eoi_in_tokens && !include_eoi)
+        token_string_len -= 2;
 
     return token_string_len;
 }
 
 static char *create_token_string(const gvec_t *tokens,
-                                 int include_eoi,
+                                 bool include_eoi,
                                  size_t string_len) {
     char *const token_string = calloc(string_len, sizeof(char));
     if (token_string == nullptr)
@@ -96,7 +98,7 @@ static char *create_token_string(const gvec_t *tokens,
     return token_string;
 }
 
-char *tokens_to_string(const gvec_t *tokens, int include_eoi) {
+char *tokens_to_string(const gvec_t *tokens, bool include_eoi) {
     if (tokens == nullptr || gvec_size(tokens) == 0
         || (!include_eoi && gvec_size(tokens) == 1
             && ((token_t *)gvec_ptr_at(tokens, 0))->type == TT_EOI))
@@ -110,7 +112,7 @@ char *tokens_to_string(const gvec_t *tokens, int include_eoi) {
     return create_token_string(tokens, include_eoi, token_string_len);
 }
 
-void print_tokens(const gvec_t *tokens, int include_eoi) {
+void print_tokens(const gvec_t *tokens, bool include_eoi) {
     char *token_string = tokens_to_string(tokens, include_eoi);
     if (token_string == nullptr)
         return;

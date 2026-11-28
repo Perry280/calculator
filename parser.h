@@ -4,10 +4,10 @@
 #include "generic_vector.h"
 #include "types.h"
 
-#define P_OK     0
-#define P_ENOMEM -1
-#define P_EINVAL -2
-#define P_SYNERR -3
+#define P_OK     (0)
+#define P_ENOMEM (-1)
+#define P_EINVAL (-2)
+#define P_SYNERR (-3)
 
 /*
  * n: number

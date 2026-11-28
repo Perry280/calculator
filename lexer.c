@@ -1,4 +1,5 @@
 #include "lexer.h"
+#include "lib/generic_data_structures/generic_types.h"
 #include "types.h"
 #include <stddef.h>
 #include <stdlib.h>
@@ -73,7 +74,8 @@ int tokenize(const char *input, gvec_t **tokens, err_msg_t *err) {
     if (input == nullptr || strlen(input) == 0 || err == nullptr)
         return L_EINVAL;
 
-    gvec_t *t = gvec_create(sizeof(token_t), token_type_cmp, nullptr);
+    gvec_t *t = gvec_create(sizeof(token_t),
+                            (g_functions_t){.cmp = token_type_cmp});
     if (t == nullptr)
         return L_ENOMEM;
 
