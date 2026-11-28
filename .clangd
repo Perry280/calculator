@@ -1,6 +1,6 @@
 CompileFlags:
     Add:
-      - --std=gnu23
+      - --std=c23
       - -xc
       - -Wall
       - -Wextra

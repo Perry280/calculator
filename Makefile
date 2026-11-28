@@ -1,5 +1,5 @@
 CC       := gcc
-CFLAGS   := -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic -Werror -Wshadow -Wconversion
+CFLAGS   := --std=c23 -g -fsanitize=address,undefined -Wall -Wextra -Wpedantic -Werror -Wshadow -Wconversion
 DEPFLAGS := -MMD -MP
 LDFLAGS  := -lm
 
