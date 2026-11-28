@@ -6,16 +6,16 @@
 #include <string.h>
 
 static char *concat_input_expression(int argc, char *argv[]) {
-    int args = argc - 1;
-    char **strings = argv + 1;
+    const int args = argc - 1;
+    char **const strings = argv + 1;
     size_t input_len = 0;
 
     for (int i = 0; i < args; i++)
         input_len += strlen(strings[i]);
 
-    size_t spaces = (size_t)(argc - 1);
+    const size_t spaces = (size_t)(argc - 1);
     bool is_token = true;
-    char *input = calloc(input_len + spaces + 1, sizeof(char));
+    char *const input = calloc(input_len + spaces + 1, sizeof(char));
     for (int i = 0; i < args;) {
         strcat(input, is_token ? strings[i++] : " ");
         is_token = !is_token;
@@ -68,7 +68,7 @@ static void evaluate(const char *input) {
 int main(int argc, char *argv[]) {
     if (argc <= 1) {
         fprintf(stderr, "String to evaluate not found.\n");
-        return EXIT_FAILURE;
+        exit(EXIT_FAILURE);
     }
 
     char *input = argc == 2 ? argv[1] : concat_input_expression(argc, argv);

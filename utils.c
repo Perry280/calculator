@@ -113,7 +113,7 @@ char *tokens_to_string(const gvec_t *tokens, bool include_eoi) {
 }
 
 void print_tokens(const gvec_t *tokens, bool include_eoi) {
-    char *token_string = tokens_to_string(tokens, include_eoi);
+    char *const token_string = tokens_to_string(tokens, include_eoi);
     if (token_string == nullptr)
         return;
 
