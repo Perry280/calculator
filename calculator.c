@@ -26,7 +26,7 @@ static char *concat_input_expression(int argc, char *argv[]) {
 
 static void parse(const char *input, const gvec_t *tokens) {
     double expr_res = 0;
-    err_msg_t err = {0};
+    err_msg_t err = {};
     switch (recursive_descent_parser(tokens, &expr_res, &err)) {
         case P_OK:
             print_expr_res(input, expr_res);
@@ -45,7 +45,7 @@ static void parse(const char *input, const gvec_t *tokens) {
 
 static void evaluate(const char *input) {
     gvec_t *tokens = nullptr;
-    err_msg_t err = {0};
+    err_msg_t err = {};
 
     switch (tokenize(input, &tokens, &err)) {
         case L_OK:

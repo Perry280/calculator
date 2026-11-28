@@ -44,9 +44,7 @@ static inline parsing_result_t set_syn_err_eoi(location_t last_location) {
 }
 
 static inline parsing_result_t set_success(double num) {
-    const parsing_result_t res = {.ret_code = P_OK,
-                                  .expr_res = num,
-                                  .err = {0}};
+    const parsing_result_t res = {.ret_code = P_OK, .expr_res = num, .err = {}};
     return res;
 }
 
@@ -64,7 +62,7 @@ int recursive_descent_parser(const gvec_t *tokens,
     if (iter == nullptr)
         return P_ENOMEM;
 
-    token_t token = {0};
+    token_t token = {};
     gvec_iter_next(iter, &token);
 
     parsing_result_t res = rd_Expr(iter, &token);

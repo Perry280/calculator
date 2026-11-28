@@ -92,7 +92,7 @@ int tokenize(const char *input, gvec_t **tokens, err_msg_t *err) {
 
     for (size_t i = 0; i < input_len; i++) {
         const char c = input[i];
-        token_t token = {0};
+        token_t token = {};
 
         if (INVALID_CHAR(c)) {
             set_err(err, INVALID_CHAR_ERR, i);
