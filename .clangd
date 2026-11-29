@@ -1,7 +1,6 @@
 CompileFlags:
     Add:
       - --std=c23
-      - -xc
       - -Wall
       - -Wextra
       - -Wpedantic
@@ -10,3 +9,8 @@ CompileFlags:
       - -Ilib/generic_data_structures/generic_vector
 Documentation:
     CommentFormat: Doxygen
+---
+If:
+  PathMatch: .*\.h
+CompileFlags:
+  Add: [-xc-header]
